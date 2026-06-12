@@ -1,9 +1,18 @@
 const resizeButton = document.querySelector("#resize-button");
 const container = document.querySelector("#container");
 const clearButton = document.querySelector("#clear-button");
+const colorButton = document.querySelector("#color-button");
 
 let currentSize = 16;
+let colorMode = "black";
 
+function getRandomColor() {
+  const red = Math.floor(Math.random() * 256);
+  const green = Math.floor(Math.random() * 256);
+  const blue = Math.floor(Math.random() * 256);
+
+  return `rgb(${red}, ${green}, ${blue})`;
+}
 function createGrid(size) {
   container.innerHTML = "";
 
@@ -18,7 +27,11 @@ function createGrid(size) {
     square.style.height = `${squareSize}px`;
 
     square.addEventListener("mouseover", () => {
-  square.style.backgroundColor = "black";
+  if (colorMode === "black") {
+    square.style.backgroundColor = "black";
+  } else if (colorMode === "random") {
+    square.style.backgroundColor = getRandomColor();
+  }
 });
 
 container.appendChild(square);
@@ -40,4 +53,14 @@ createGrid(currentSize);
 
 clearButton.addEventListener("click", () => {
   createGrid(currentSize);
+});
+
+colorButton.addEventListener("click", () => {
+  if (colorMode === "black") {
+    colorMode = "random";
+    colorButton.textContent = "Black Color";
+  } else {
+    colorMode = "black";
+    colorButton.textContent = "Random Color";
+  }
 });
