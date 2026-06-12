@@ -1,3 +1,4 @@
+const resizeButton = document.querySelector("#resize-button");
 const container = document.querySelector("#container");
 
 function createGrid(size) {
@@ -22,3 +23,13 @@ container.appendChild(square);
 }
 
 createGrid(16);
+
+resizeButton.addEventListener("click", () => {
+  const newSize = prompt("Enter number of squares per side. Maximum is 100.");
+
+  if (newSize > 0 && newSize <= 100) {
+    createGrid(newSize);
+  } else {
+    alert("Please enter a number between 1 and 100.");
+  }
+});
