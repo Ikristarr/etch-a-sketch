@@ -2,9 +2,11 @@ const resizeButton = document.querySelector("#resize-button");
 const container = document.querySelector("#container");
 const clearButton = document.querySelector("#clear-button");
 const colorButton = document.querySelector("#color-button");
+const darkenButton = document.querySelector("#darken-button");
 
 let currentSize = 16;
 let colorMode = "black";
+let darkenMode = false;
 
 function getRandomColor() {
   const red = Math.floor(Math.random() * 256);
@@ -20,6 +22,7 @@ function createGrid(size) {
 
   for (let i = 0; i < size * size; i++) {
     const square = document.createElement("div");
+    square.dataset.opacity = 0;
 
     square.classList.add("square");
 
@@ -27,10 +30,24 @@ function createGrid(size) {
     square.style.height = `${squareSize}px`;
 
     square.addEventListener("mouseover", () => {
-  if (colorMode === "black") {
+  if (darkenMode === true) {
+    let opacity = Number(square.dataset.opacity);
+
+    if (opacity < 1) {
+      opacity += 0.1;
+      square.dataset.opacity = opacity;
+    }
+
     square.style.backgroundColor = "black";
-  } else if (colorMode === "random") {
-    square.style.backgroundColor = getRandomColor();
+    square.style.opacity = opacity;
+  } else {
+    square.style.opacity = 1;
+
+    if (colorMode === "black") {
+      square.style.backgroundColor = "black";
+    } else if (colorMode === "random") {
+      square.style.backgroundColor = getRandomColor();
+    }
   }
 });
 
@@ -62,5 +79,15 @@ colorButton.addEventListener("click", () => {
   } else {
     colorMode = "black";
     colorButton.textContent = "Random Color";
+  }
+});
+
+darkenButton.addEventListener("click", () => {
+  if (darkenMode === false) {
+    darkenMode = true;
+    darkenButton.textContent = "Normal Mode";
+  } else {
+    darkenMode = false;
+    darkenButton.textContent = "Darken Mode";
   }
 });
